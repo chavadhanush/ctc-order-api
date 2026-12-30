@@ -1,0 +1,16 @@
+$ scripts/load-test.sh 60 10
+Run on 30 December 2026 against the live API.
+
+60 write requests, 10 at a time, to https://ctc-order-api-zoue.onrender.com
+     30 404
+     30 429
+
+real	0m27.542s
+user	0m3.266s
+sys	0m6.450s
+
+One refused request in full:
+HTTP/1.1 429 Too Many Requests
+retry-after: 36
+x-ratelimit-remaining: 0
+{"detail":"Too many write requests; try again in 36 seconds","instance":"/api/orders/00000000-0000-0000-0000-000000000000/cancel","status":429,"title":"Too Many Requests"}

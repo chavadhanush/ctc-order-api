@@ -24,7 +24,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8090"
+      "value": "https://ctc-order-api-zoue.onrender.com"
     },
     {
       "key": "apiKey",
@@ -59,7 +59,42 @@
           "type": "noauth"
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "200 from the live API",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:37 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/vnd.spring-boot.actuator.v3+json"
+            }
+          ],
+          "body": "{\n  \"groups\": [\n    \"liveness\",\n    \"readiness\"\n  ],\n  \"status\": \"UP\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -105,7 +140,56 @@
           "type": "noauth"
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "401 from the live API",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 499.5\n    },\n    {\n      \"product\": \"Leather belt\",\n      \"quantity\": 1,\n      \"price\": 1200.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:37 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "body": "{\n  \"detail\": \"Send a valid API key in the X-API-Key header\",\n  \"instance\": \"/api/orders\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -152,7 +236,65 @@
           }
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "201 from the live API",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 499.5\n    },\n    {\n      \"product\": \"Leather belt\",\n      \"quantity\": 1,\n      \"price\": 1200.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:37 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "location",
+              "value": "https://ctc-order-api-zoue.onrender.com/api/orders/593342b8-960a-4aa9-a05f-039873e2fb83"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "20"
+            }
+          ],
+          "body": "{\n  \"id\": \"593342b8-960a-4aa9-a05f-039873e2fb83\",\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 499.5,\n      \"lineTotal\": 999.0\n    },\n    {\n      \"product\": \"Leather belt\",\n      \"quantity\": 1,\n      \"price\": 1200.0,\n      \"lineTotal\": 1200.0\n    }\n  ],\n  \"status\": \"pending\",\n  \"total\": 2199.0,\n  \"createdAt\": \"2026-12-30T15:16:37.885694Z\",\n  \"updatedAt\": \"2026-12-30T15:16:37.885694Z\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "prerequest",
@@ -209,7 +351,65 @@
           }
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "200 from the live API",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 499.5\n    },\n    {\n      \"product\": \"Leather belt\",\n      \"quantity\": 1,\n      \"price\": 1200.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:38 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "idempotency-replayed",
+              "value": "true"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "19"
+            }
+          ],
+          "body": "{\n  \"id\": \"593342b8-960a-4aa9-a05f-039873e2fb83\",\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 499.5,\n      \"lineTotal\": 999.0\n    },\n    {\n      \"product\": \"Leather belt\",\n      \"quantity\": 1,\n      \"price\": 1200.0,\n      \"lineTotal\": 1200.0\n    }\n  ],\n  \"status\": \"pending\",\n  \"total\": 2199.0,\n  \"createdAt\": \"2026-12-30T15:16:37.885694Z\",\n  \"updatedAt\": \"2026-12-30T15:16:37.885694Z\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -257,7 +457,61 @@
           }
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "422 from the live API",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 3,\n      \"price\": 499.5\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:38 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "18"
+            }
+          ],
+          "body": "{\n  \"detail\": \"This Idempotency-Key was already used with a different request body\",\n  \"instance\": \"/api/orders\",\n  \"status\": 422,\n  \"title\": \"Unprocessable Content\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -300,7 +554,57 @@
           }
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "400 from the live API",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"\",\n    \"email\": \"not-an-email\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 0,\n      \"price\": -1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:39 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "17"
+            }
+          ],
+          "body": "{\n  \"detail\": \"The request is not valid\",\n  \"instance\": \"/api/orders\",\n  \"status\": 400,\n  \"title\": \"Bad Request\",\n  \"errors\": [\n    {\n      \"field\": \"customer.email\",\n      \"message\": \"must be a well-formed email address\"\n    },\n    {\n      \"field\": \"customer.name\",\n      \"message\": \"must not be blank\"\n    },\n    {\n      \"field\": \"items[0].quantity\",\n      \"message\": \"must be greater than or equal to 1\"\n    },\n    {\n      \"field\": \"items[0].price\",\n      \"message\": \"must be greater than or equal to 0.00\"\n    }\n  ]\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -330,7 +634,40 @@
           ]
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "200 from the live API",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:39 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"593342b8-960a-4aa9-a05f-039873e2fb83\",\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 499.5,\n      \"lineTotal\": 999.0\n    },\n    {\n      \"product\": \"Leather belt\",\n      \"quantity\": 1,\n      \"price\": 1200.0,\n      \"lineTotal\": 1200.0\n    }\n  ],\n  \"status\": \"pending\",\n  \"total\": 2199.0,\n  \"createdAt\": \"2026-12-30T15:16:37.885694Z\",\n  \"updatedAt\": \"2026-12-30T15:16:37.885694Z\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -373,7 +710,53 @@
           ]
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "200 from the live API",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders?status=pending&page=0&size=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "pending"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:40 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"orders\": [\n    {\n      \"id\": \"593342b8-960a-4aa9-a05f-039873e2fb83\",\n      \"customer\": {\n        \"name\": \"Asha Rao\",\n        \"email\": \"asha@example.com\"\n      },\n      \"items\": [\n        {\n          \"product\": \"Silk scarf\",\n          \"quantity\": 2,\n          \"price\": 499.5,\n          \"lineTotal\": 999.0\n        },\n        {\n          \"product\": \"Leather belt\",\n          \"quantity\": 1,\n          \"price\": 1200.0,\n          \"lineTotal\": 1200.0\n        }\n      ],\n      \"status\": \"pending\",\n      \"total\": 2199.0,\n      \"createdAt\": \"2026-12-30T15:16:37.885694Z\",\n      \"updatedAt\": \"2026-12-30T15:16:37.885694Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 5,\n  \"totalOrders\": 1,\n  \"totalPages\": 1\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -417,7 +800,58 @@
           }
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "200 from the live API",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 3,\n      \"price\": 499.5\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:40 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "16"
+            }
+          ],
+          "body": "{\n  \"id\": \"593342b8-960a-4aa9-a05f-039873e2fb83\",\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 3,\n      \"price\": 499.5,\n      \"lineTotal\": 1498.5\n    }\n  ],\n  \"status\": \"pending\",\n  \"total\": 1498.5,\n  \"createdAt\": \"2026-12-30T15:16:37.885694Z\",\n  \"updatedAt\": \"2026-12-30T15:16:40.614927Z\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -462,7 +896,59 @@
           }
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "200 from the live API",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"paid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:41 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "15"
+            }
+          ],
+          "body": "{\n  \"id\": \"593342b8-960a-4aa9-a05f-039873e2fb83\",\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 3,\n      \"price\": 499.5,\n      \"lineTotal\": 1498.5\n    }\n  ],\n  \"status\": \"paid\",\n  \"total\": 1498.5,\n  \"createdAt\": \"2026-12-30T15:16:37.885694Z\",\n  \"updatedAt\": \"2026-12-30T15:16:41.038512Z\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -506,7 +992,58 @@
           }
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "409 from the live API",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 2,\n      \"price\": 499.5\n    },\n    {\n      \"product\": \"Leather belt\",\n      \"quantity\": 1,\n      \"price\": 1200.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:41 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "14"
+            }
+          ],
+          "body": "{\n  \"detail\": \"Only a pending order can be edited; this one is paid\",\n  \"instance\": \"/api/orders/593342b8-960a-4aa9-a05f-039873e2fb83\",\n  \"status\": 409,\n  \"title\": \"Conflict\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -537,7 +1074,45 @@
           ]
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "200 from the live API",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:42 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "13"
+            }
+          ],
+          "body": "{\n  \"id\": \"593342b8-960a-4aa9-a05f-039873e2fb83\",\n  \"customer\": {\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\"\n  },\n  \"items\": [\n    {\n      \"product\": \"Silk scarf\",\n      \"quantity\": 3,\n      \"price\": 499.5,\n      \"lineTotal\": 1498.5\n    }\n  ],\n  \"status\": \"cancelled\",\n  \"total\": 1498.5,\n  \"createdAt\": \"2026-12-30T15:16:37.885694Z\",\n  \"updatedAt\": \"2026-12-30T15:16:41.906161Z\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -568,7 +1143,45 @@
           ]
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "409 from the live API",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:42 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "12"
+            }
+          ],
+          "body": "{\n  \"detail\": \"An order cannot go from cancelled to cancelled\",\n  \"instance\": \"/api/orders/593342b8-960a-4aa9-a05f-039873e2fb83/cancel\",\n  \"status\": 409,\n  \"title\": \"Conflict\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",
@@ -598,7 +1211,40 @@
           ]
         }
       },
-      "response": [],
+      "response": [
+        {
+          "name": "404 from the live API",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/00000000-0000-0000-0000-000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "00000000-0000-0000-0000-000000000000"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 30 Dec 2026 15:16:43 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "body": "{\n  \"detail\": \"Order 00000000-0000-0000-0000-000000000000 does not exist\",\n  \"instance\": \"/api/orders/00000000-0000-0000-0000-000000000000\",\n  \"status\": 404,\n  \"title\": \"Not Found\"\n}"
+        }
+      ],
       "event": [
         {
           "listen": "test",

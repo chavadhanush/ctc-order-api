@@ -5,15 +5,15 @@ A small REST API for managing orders, built with Java 17, Spring Boot 4 and Post
 - **Part 1:** this API, with both bonuses (idempotency and rate limiting)
 - **Part 2:** [System design: receiving Shopify webhooks](docs/SYSTEM_DESIGN.md), with a diagram
 
-**Live API:** _added after deployment_
+**Live API:** https://ctc-order-api-zoue.onrender.com
 
 ## Try it
 
 Every `/api` request needs the header `X-API-Key`. The key for the live API is in my submission email, not in this repository.
 
 - **In the browser:** open the live URL. It shows the Swagger page: click **Authorize**, enter the key and try each endpoint.
-- **In Postman:** import [`postman/order-api.postman_collection.json`](postman/order-api.postman_collection.json), set `apiKey`, and run the requests from top to bottom.
-- **In a terminal:** `BASE_URL=<live url> API_KEY=<key> scripts/smoke-test.sh`
+- **In Postman:** import [`postman/order-api.postman_collection.json`](postman/order-api.postman_collection.json), set `apiKey`, and run the requests from top to bottom. Each one has a saved example of the real answer from the live API.
+- **In a terminal:** `BASE_URL=https://ctc-order-api-zoue.onrender.com API_KEY=<key> scripts/smoke-test.sh`
 
 The live API runs on a free plan that sleeps when nobody uses it, so the first request can take about a minute.
 
@@ -107,7 +107,9 @@ The key is stored on the order with a **unique constraint**. Looking first and t
 
 Each instance allows 30 write requests per minute, then answers `429` with `Retry-After`. Reading is not limited. The key is checked first, so strangers cannot use up the limit.
 
-To see it work: `BASE_URL=<url> API_KEY=<key> scripts/load-test.sh`
+I sent 60 write requests to the live API, 10 at a time. The limiter let 30 through and refused the other 30: [full output](docs/load-test-live.txt).
+
+To run it yourself: `BASE_URL=https://ctc-order-api-zoue.onrender.com API_KEY=<key> scripts/load-test.sh`
 
 ## Trade-offs under time pressure
 
