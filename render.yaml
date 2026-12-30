@@ -1,0 +1,30 @@
+# Render blueprint: New > Blueprint, then pick this repository.
+# Creates the API and its Postgres database on the free plan.
+databases:
+  - name: order-db
+    plan: free
+    databaseName: orders
+    user: orders
+
+services:
+  - type: web
+    name: ctc-order-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: order-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: order-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: order-db, property: database }
+      - key: DB_USERNAME
+        fromDatabase: { name: order-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: order-db, property: password }
+      # Spring fills in the ${...} parts from the variables above.
+      - key: DB_URL
+        value: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+      - key: API_KEY
+        generateValue: true
