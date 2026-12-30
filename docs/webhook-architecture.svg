@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" width="1400" height="800" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker>
+  </defs>
+  <rect width="1400" height="800" fill="#fff"/>
+  <text x="40" y="48" font-size="26" font-weight="700" fill="#111">Shopify webhooks: save first, answer fast, process later</text>
+
+  <g stroke="#333" stroke-width="2" fill="#fff">
+    <rect x="40" y="150" width="190" height="130" rx="10" fill="#e8f3ec"/>
+    <rect x="350" y="150" width="230" height="130" rx="10"/>
+    <rect x="700" y="130" width="250" height="170" rx="10" fill="#e8eefb"/>
+    <rect x="1070" y="150" width="230" height="130" rx="10"/>
+    <rect x="1070" y="420" width="230" height="110" rx="10" fill="#f4f4f4"/>
+    <rect x="700" y="420" width="250" height="110" rx="10" fill="#fdecea" stroke="#b3261e"/>
+    <rect x="350" y="420" width="230" height="110" rx="10"/>
+    <rect x="40" y="620" width="1260" height="130" rx="10" fill="#fff8e1" stroke="#a07800"/>
+  </g>
+
+  <g text-anchor="middle" fill="#111">
+    <g font-size="19" font-weight="700">
+      <text x="135" y="195">Shopify store</text>
+      <text x="465" y="185">1. Receiver</text>
+      <text x="825" y="165">2. webhook_events</text>
+      <text x="1185" y="185">3. Worker</text>
+      <text x="1185" y="465">Downstream service</text>
+      <text x="825" y="460" fill="#b3261e">FAILED events</text>
+      <text x="465" y="455">5. Reconciliation job</text>
+    </g>
+    <g font-size="15">
+      <text x="135" y="222">order created</text><text x="135" y="243">product updated</text>
+      <text x="465" y="212">check HMAC signature</text><text x="465" y="233">save the event</text><text x="465" y="254">answer 200</text>
+      <text x="825" y="188">Postgres table used as a queue</text><text x="825" y="218">webhook_id UNIQUE</text><text x="825" y="239">raw payload, status, attempts</text><text x="825" y="260">next_attempt_at</text>
+      <text x="1185" y="212">take the next due event</text><text x="1185" y="233">do the work</text><text x="1185" y="254">mark it DONE</text>
+      <text x="1185" y="490">stock, email, accounting...</text><text x="1185" y="511">may be down for a while</text>
+      <text x="825" y="487">kept, never deleted</text><text x="825" y="508">a person fixes and replays</text>
+      <text x="465" y="482">every hour, ask Shopify</text><text x="465" y="503">what changed</text>
+    </g>
+  </g>
+
+  <g stroke="#333" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M230 195H346"/>
+    <path d="M350 245H234" stroke-dasharray="7 5"/>
+    <path d="M580 215H696"/>
+    <path d="M950 195H1066"/>
+    <path d="M1185 280V416"/>
+    <path d="M350 475H135V284"/>
+    <path d="M580 455H640V275H696"/>
+  </g>
+  <g stroke="#b3261e" stroke-width="2.5" fill="none">
+    <path d="M1070 245H954" marker-end="url(#r)"/>
+    <path d="M825 300V416" marker-end="url(#r)"/>
+  </g>
+  <g font-size="14" fill="#333" text-anchor="middle">
+    <text x="288" y="184">HTTPS POST</text><text x="291" y="266">200 in under 5 s</text>
+    <text x="638" y="204">insert once</text>
+    <text x="1010" y="184">claim</text>
+    <text x="1010" y="266" fill="#b3261e">4. retry later</text>
+    <text x="190" y="497">Admin API</text>
+    <text x="618" y="395" text-anchor="end">missed events</text>
+    <text x="835" y="352" text-anchor="start" fill="#b3261e">after 10 attempts</text>
+    <text x="1195" y="340" text-anchor="start">call with event id</text><text x="1195" y="360" text-anchor="start">as idempotency key</text>
+  </g>
+
+  <text x="65" y="655" font-size="19" font-weight="700" fill="#111">6. Monitoring and alerts</text>
+  <g font-size="16" fill="#111">
+    <text x="65" y="688">Age of the oldest waiting event</text><text x="65" y="718">Number of FAILED events</text>
+    <text x="410" y="688">Receiver response time and errors</text><text x="410" y="718">Wrong signatures</text>
+    <text x="760" y="688">No events for longer than usual</text><text x="760" y="718">Events only reconciliation found</text>
+    <text x="1080" y="688">Subscription deleted</text><text x="1080" y="718">Calls to downstream failing</text>
+  </g>
+</svg>
